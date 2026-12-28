@@ -96,10 +96,10 @@
   var TEX = {};
   function buildTextures() {
     TEX.ground = makeCanvasTex(256, 256, function (x, w, h) {
-      x.fillStyle = '#d9c9a6'; x.fillRect(0, 0, w, h);
+      x.fillStyle = '#c6b48e'; x.fillRect(0, 0, w, h);
       var n = 4, s = w / n;
       for (var i = 0; i < n; i++) for (var j = 0; j < n; j++) {
-        var v = 205 + Math.floor(Math.random() * 26);
+        var v = 176 + Math.floor(Math.random() * 22);
         x.fillStyle = 'rgb(' + v + ',' + (v - 16) + ',' + (v - 46) + ')';
         x.fillRect(i * s + 2, j * s + 2, s - 4, s - 4);
         x.fillStyle = 'rgba(120,100,70,' + (0.05 + Math.random() * 0.05) + ')';
@@ -140,17 +140,40 @@
   }
 
   // ---------- model prep ----------
+  function measureBox(root) {
+    root.updateMatrixWorld(true);
+    var box = new THREE.Box3(); box.makeEmpty();
+    var v = new THREE.Vector3();
+    root.traverse(function (o) {
+      if (o.isSkinnedMesh && o.geometry && o.geometry.attributes && o.geometry.attributes.position) {
+        var pos = o.geometry.attributes.position;
+        var step = Math.max(1, Math.floor(pos.count / 900));
+        for (var i = 0; i < pos.count; i += step) {
+          v.fromBufferAttribute(pos, i);
+          if (o.boneTransform) o.boneTransform(i, v);
+          v.applyMatrix4(o.matrixWorld);
+          box.expandByPoint(v);
+        }
+      } else if (o.isMesh && o.geometry) {
+        if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+        var b = o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld);
+        box.union(b);
+      }
+    });
+    if (box.isEmpty()) box = new THREE.Box3().setFromObject(root);
+    return box;
+  }
+
   function prepModel(scene, def) {
     var wrap = new THREE.Group();
     wrap.add(scene);
-    scene.updateMatrixWorld(true);
-    var box = new THREE.Box3().setFromObject(scene);
+    var box = measureBox(wrap);
     var size = box.getSize(new THREE.Vector3());
     var h = size.y > 0.0001 ? size.y : 1;
     var s = PLAYER_HEIGHT / h;
     scene.scale.multiplyScalar(s);
-    scene.updateMatrixWorld(true);
-    box.setFromObject(scene);
+    wrap.updateMatrixWorld(true);
+    box = measureBox(wrap);
     var ctr = box.getCenter(new THREE.Vector3());
     scene.position.x -= ctr.x;
     scene.position.z -= ctr.z;
@@ -225,7 +248,8 @@
     var done = 0;
     var total = list.length;
 
-    var thumbRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+    var thumbRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, preserveDrawingBuffer: true });
+    thumbRenderer.setClearColor(0x2c3f5c, 1);
     thumbRenderer.setSize(200, 240);
     thumbRenderer.outputEncoding = THREE.sRGBEncoding;
     thumbRenderer.setPixelRatio(1);
@@ -300,7 +324,7 @@
     rim.position.set(-4, 3, -4);
     lobbyScene.add(rim);
 
-    var floorMat = new THREE.MeshStandardMaterial({ color: 0xc8d8e8, roughness: 0.95, metalness: 0 });
+    var floorMat = new THREE.MeshStandardMaterial({ color: 0xa9bdd3, roughness: 0.95, metalness: 0 });
     var floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), floorMat);
     floor.rotation.x = -Math.PI / 2;
     floor.receiveShadow = true;
@@ -365,9 +389,9 @@
     arenaScene.background = gradientTex('#4f93d8', '#e8f4fb');
     arenaScene.fog = new THREE.Fog(0xcfe6f5, 52, 96);
 
-    var hemi = new THREE.HemisphereLight(0xeaf6ff, 0x9a8a6c, 0.9);
+    var hemi = new THREE.HemisphereLight(0xeaf6ff, 0x9a8a6c, 0.72);
     arenaScene.add(hemi);
-    arenaSun = new THREE.DirectionalLight(0xfff0d2, 1.25);
+    arenaSun = new THREE.DirectionalLight(0xfff0d2, 1.02);
     arenaSun.position.set(16, 26, 10);
     arenaSun.castShadow = true;
     arenaSun.shadow.mapSize.set(1024, 1024);
@@ -496,8 +520,8 @@
         new THREE.MeshBasicMaterial({ color: color, transparent: true, opacity: 0.65, side: THREE.DoubleSide }));
       m.rotation.x = -Math.PI / 2; m.position.set(x, 0.03, z); arenaScene.add(m);
     }
-    [[-4.8, 12.6], [0, 13.1], [4.8, 12.6]].forEach(function (p) { spawnsA.push({ x: p[0], z: p[1] }); pad(p[0], p[1], 0x3aa8ff); });
-    [[4.8, -12.6], [0, -13.1], [-4.8, -12.6]].forEach(function (p) { spawnsB.push({ x: p[0], z: p[1] }); pad(p[0], p[1], 0xff5647); });
+    [[-4.8, 11.6], [0, 12.1], [4.8, 11.6]].forEach(function (p) { spawnsA.push({ x: p[0], z: p[1] }); pad(p[0], p[1], 0x3aa8ff); });
+    [[4.8, -11.6], [0, -12.1], [-4.8, -11.6]].forEach(function (p) { spawnsB.push({ x: p[0], z: p[1] }); pad(p[0], p[1], 0xff5647); });
 
     var silMat = new THREE.MeshStandardMaterial({ color: 0xd9ccb4, roughness: 0.95 });
     [[-26, -6, 4, 6], [-25, 8, 5, 4], [26, -4, 5, 7], [25, 10, 4, 5], [-10, -23, 8, 5], [12, -23, 6, 8], [6, 23, 8, 4], [-12, 22, 5, 6]].forEach(function (s) {
@@ -625,7 +649,7 @@
         } else {
           el.innerHTML = '<span class="tag">' + slotName(t, s) + '</span>اختر شخصية';
         }
-        el.addEventListener('click', function () { setActiveSlot(idx); });
+        (function (slotIdx) { el.addEventListener('click', function () { setActiveSlot(slotIdx); }); })(idx);
         host.appendChild(el);
       }
     });
@@ -1407,7 +1431,7 @@
     var dx = p.x - fwdX * dist + rgtX * shoulder;
     var dy = p.y + height;
     var dz = p.z - fwdZ * dist + rgtZ * shoulder;
-    dx = clamp(dx, -19.3, 19.3); dz = clamp(dz, -14.3, 14.3); dy = Math.max(0.7, dy);
+    dx = clamp(dx, -19.5, 19.5); dz = clamp(dz, -14.55, 14.55); dy = Math.max(0.7, dy);
     if (!match.camInit) { match.camPos.set(dx, dy, dz); match.camInit = true; }
     var k = 1 - Math.exp(-dt * 12);
     match.camPos.x += (dx - match.camPos.x) * k;
@@ -1772,7 +1796,7 @@
       return {
         state: G.state, scores: match.score.slice(), time: match.time, countdown: match.countdown,
         shots: match.shots, hits: match.hits, kills: match.kills, ended: match.ended, winner: match.winner,
-        player: p ? { id: p.id, x: p.x, y: p.y, z: p.z, hp: p.hp, alive: p.alive, yaw: p.yaw, fireCd: p.fireCd } : null,
+        player: p ? { id: p.id, x: p.x, y: p.y, z: p.z, hp: p.hp, alive: p.alive, yaw: p.yaw, fireCd: p.fireCd, respawnT: p.respawnT, invuln: p.invuln } : null,
         fighters: fighters.map(function (f) { return { id: f.id, team: f.team, isPlayer: f.isPlayer, x: +f.x.toFixed(2), z: +f.z.toFixed(2), y: +f.y.toFixed(2), hp: +f.hp.toFixed(0), alive: f.alive, state: f.ai.state, yaw: +f.yaw.toFixed(2) }; }),
         fps: { avg: match.fps.avg, minMs: match.fps.min, maxMs: match.fps.max },
         render: { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles },

@@ -220,8 +220,14 @@ try {
   check('player-dies', st.player.alive === false, 'alive=' + st.player.alive);
   await sleep(300);
   await shot(page, '10_respawn', shots);
-  await page.waitForFunction('window.__game.status.player.alive === true && window.__game.status.player.hp === 100', { timeout: 8000 });
-  check('player-respawns', true, 'hp=100');
+  try {
+    await page.waitForFunction('window.__game.status.player.alive === true && window.__game.status.player.hp === 100', { timeout: 8000 });
+    check('player-respawns', true, 'hp=100');
+  } catch (e) {
+    const d = await page.evaluate(() => JSON.stringify({ player: window.__game.status.player, state: window.__game.state, scores: window.__game.status.scores, time: window.__game.status.time, ended: window.__game.status.ended }));
+    check('player-respawns', false, 'timeout ' + d);
+    throw e;
+  }
 
   await page.evaluate(() => window.__game.api.endMatch(0));
   await sleep(500);
