@@ -2,17 +2,17 @@
  "ok": false,
  "passed": 31,
  "total": 32,
- "loadMs": 2564,
- "fpsAvg": 4.5,
+ "loadMs": 3604,
+ "fpsAvg": 4.2,
  "scores": [
-  0,
-  2
+  1,
+  0
  ],
  "render": {
-  "calls": 111,
-  "triangles": 119605
+  "calls": 120,
+  "triangles": 146535
  },
  "failedChecks": [
-  "fps-measured: avg=4.5 fps (swiftshader software)"
+  "fps-measured: avg=4.2 fps (swiftshader software)"
  ]
 }

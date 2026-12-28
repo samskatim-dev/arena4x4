@@ -1,12 +1,12 @@
 {
- "when": "2026-12-28T03:54:41.569Z",
+ "when": "2026-12-28T04:32:45.923Z",
  "url": "http://127.0.0.1:8123/",
  "viewport": "844x390 @2x landscape (mobile touch)",
  "checks": [
   {
    "name": "loaded",
    "ok": true,
-   "detail": "loadMs=2564 wallMs=3283"
+   "detail": "loadMs=3604 wallMs=4538"
   },
   {
    "name": "roster-12",
@@ -71,12 +71,12 @@
   {
    "name": "joystick-moves-player",
    "ok": true,
-   "detail": "moved=2.69"
+   "detail": "moved=3.34"
   },
   {
    "name": "keyboard-moves-player",
    "ok": true,
-   "detail": "moved=1.65"
+   "detail": "moved=1.10"
   },
   {
    "name": "jump-works",
@@ -91,27 +91,27 @@
   {
    "name": "fire-button-shoots",
    "ok": true,
-   "detail": "shots +4"
+   "detail": "shots +3"
   },
   {
    "name": "bots-move",
    "ok": true,
-   "detail": "movedBots=5/6"
+   "detail": "movedBots=4/6"
   },
   {
    "name": "combat-happens",
    "ok": true,
-   "detail": "shots=67 hits=26 score=[0,2]"
+   "detail": "shots=65 hits=35 score=[1,0]"
   },
   {
    "name": "bots-shoot-or-hit",
    "ok": true,
-   "detail": "shots=67"
+   "detail": "shots=65"
   },
   {
    "name": "fps-measured",
    "ok": false,
-   "detail": "avg=4.5 fps (swiftshader software)"
+   "detail": "avg=4.2 fps (swiftshader software)"
   },
   {
    "name": "player-dies",
@@ -126,7 +126,7 @@
   {
    "name": "result-win-overlay",
    "ok": true,
-   "detail": "{\"hidden\":false,\"title\":\"فزت! 🏆\",\"score\":\"10 — 3\",\"state\":\"result\"}"
+   "detail": "{\"hidden\":false,\"title\":\"فزت! 🏆\",\"score\":\"10 — 1\",\"state\":\"result\"}"
   },
   {
    "name": "rematch-starts",
@@ -168,80 +168,80 @@
   {
    "name": "01_lobby",
    "file": "shots/01_lobby.jpg",
-   "size": 158297
+   "size": 155380
   },
   {
    "name": "02_lobby_gojo",
    "file": "shots/02_lobby_gojo.jpg",
-   "size": 155184
+   "size": 152359
   },
   {
    "name": "03_lobby_lineups",
    "file": "shots/03_lobby_lineups.jpg",
-   "size": 155448
+   "size": 152565
   },
   {
    "name": "04_waiting_progress",
    "file": "shots/04_waiting_progress.jpg",
-   "size": 69908
+   "size": 72911
   },
   {
    "name": "05_waiting_full",
    "file": "shots/05_waiting_full.jpg",
-   "size": 65213
+   "size": 65172
   },
   {
    "name": "06_arena_countdown",
    "file": "shots/06_arena_countdown.jpg",
-   "size": 65213
+   "size": 65172
   },
   {
    "name": "07_arena_start",
    "file": "shots/07_arena_start.jpg",
-   "size": 123035
+   "size": 123987
   },
   {
    "name": "08_arena_play",
    "file": "shots/08_arena_play.jpg",
-   "size": 122225
+   "size": 125385
   },
   {
    "name": "09_arena_fight",
    "file": "shots/09_arena_fight.jpg",
-   "size": 124009
+   "size": 122896
   },
   {
    "name": "10_respawn",
    "file": "shots/10_respawn.jpg",
-   "size": 124970
+   "size": 128427
   },
   {
    "name": "11_result_win",
    "file": "shots/11_result_win.jpg",
-   "size": 48234
+   "size": 48429
   },
   {
    "name": "12_rematch",
    "file": "shots/12_rematch.jpg",
-   "size": 122856
+   "size": 120602
   },
   {
    "name": "13_result_lose",
    "file": "shots/13_result_lose.jpg",
-   "size": 46903
+   "size": 46819
   },
   {
    "name": "14_lobby_back",
    "file": "shots/14_lobby_back.jpg",
-   "size": 155146
+   "size": 152244
   }
  ],
  "consoleErrors": [],
  "pageErrors": [],
  "requestFailed": [],
  "browser": "Chrome/159.0.8154.58",
- "loadMs": 2564,
- "loadWallMs": 3283,
+ "loadMs": 3604,
+ "loadWallMs": 4538,
  "roster": [
   {
    "id": "naruto",
@@ -340,16 +340,16 @@
    "sukuna"
   ]
  ],
- "countdownMs": 3002,
+ "countdownMs": 3366,
  "arenaStart": {
   "state": "arena",
   "scores": [
    0,
    0
   ],
-  "time": 0.7167000000000007,
-  "countdown": -0.06679999999999953,
-  "shots": 2,
+  "time": 0.7165999999999985,
+  "countdown": -8.854028621385623e-15,
+  "shots": 0,
   "hits": 0,
   "kills": 0,
   "ended": false,
@@ -362,7 +362,7 @@
    "hp": 100,
    "alive": true,
    "yaw": 3.141592653589793,
-   "fireCd": -0.24728337216541424,
+   "fireCd": -0.24699440083637522,
    "respawnT": 0,
    "invuln": 0
   },
@@ -383,152 +383,152 @@
     "id": "luffy",
     "team": 0,
     "isPlayer": false,
-    "x": 1.08,
-    "z": 9.46,
+    "x": -0.93,
+    "z": 9.02,
     "y": 0,
     "hp": 100,
     "alive": true,
     "state": "advance",
-    "yaw": 2.27
+    "yaw": -2.78
    },
    {
     "id": "naruto",
     "team": 0,
     "isPlayer": false,
-    "x": 3.57,
-    "z": 11.02,
+    "x": 4.77,
+    "z": 11.08,
     "y": 0,
     "hp": 100,
     "alive": true,
     "state": "advance",
-    "yaw": -2.79
+    "yaw": 3.14
    },
    {
     "id": "itachi",
     "team": 1,
     "isPlayer": false,
-    "x": 5.44,
-    "z": -8.81,
+    "x": 5.29,
+    "z": -8.45,
     "y": 0,
     "hp": 100,
     "alive": true,
     "state": "advance",
-    "yaw": 0.19
+    "yaw": -0.08
    },
    {
     "id": "sukuna",
     "team": 1,
     "isPlayer": false,
-    "x": 0.36,
-    "z": -9.44,
+    "x": 1.14,
+    "z": -9.1,
     "y": 0,
     "hp": 100,
     "alive": true,
     "state": "advance",
-    "yaw": -0.55
+    "yaw": 0.45
    },
    {
     "id": "zoro",
     "team": 1,
     "isPlayer": false,
-    "x": -5.07,
-    "z": -11.08,
+    "x": -6.35,
+    "z": -10.32,
     "y": 0,
     "hp": 100,
     "alive": true,
     "state": "advance",
-    "yaw": 0.11
+    "yaw": -0.34
    }
   ],
   "fps": {
-   "avg": 4.2859591976684435,
-   "minMs": 16.700000000000728,
-   "maxMs": 466.7000000000007
+   "avg": 4.109814236396507,
+   "minMs": 16.599999999998545,
+   "maxMs": 500
   },
   "render": {
-   "calls": 118,
-   "triangles": 134667
+   "calls": 125,
+   "triangles": 146595
   },
   "camera": {
-   "x": -4.250101217691343,
-   "y": 1.8500460080415193,
-   "z": 14.550230040207596,
+   "x": -4.250101339225479,
+   "y": 1.850046063284308,
+   "z": 14.55023031642154,
    "yaw": 3.141592653589793
   },
   "feed": 0
  },
  "fight": {
   "scores": [
-   0,
-   2
+   1,
+   0
   ],
-  "time": 15.049999999999962,
-  "shots": 67,
-  "hits": 26,
+  "time": 17.716399999999986,
+  "shots": 65,
+  "hits": 35,
   "kills": 0,
   "fps": {
-   "avg": 4.4778792763746855,
+   "avg": 4.166666666666667,
    "minMs": 16.599999999998545,
-   "maxMs": 699.9000000000015
+   "maxMs": 733.2999999999956
   },
   "render": {
-   "calls": 111,
-   "triangles": 119605
+   "calls": 120,
+   "triangles": 146535
   },
   "fighters": [
    {
     "id": "gojo",
     "team": 0,
-    "hp": 100,
+    "hp": 25,
     "alive": true,
     "state": "advance",
-    "x": -3.15,
-    "z": 8.91
+    "x": -3.7,
+    "z": 8.26
    },
    {
     "id": "luffy",
     "team": 0,
-    "hp": 0,
-    "alive": false,
-    "state": "flee",
-    "x": -2.06,
-    "z": 5.83
+    "hp": 42,
+    "alive": true,
+    "state": "cover",
+    "x": -3.36,
+    "z": 6.69
    },
    {
     "id": "naruto",
     "team": 0,
-    "hp": 100,
+    "hp": 42,
     "alive": true,
-    "state": "advance",
-    "x": -2.18,
-    "z": 7.18
+    "state": "cover",
+    "x": -12.98,
+    "z": 8.6
    },
    {
     "id": "itachi",
     "team": 1,
-    "hp": 83,
+    "hp": 82,
     "alive": true,
-    "state": "advance",
-    "x": 9.11,
-    "z": -0.24
+    "state": "fight",
+    "x": 6.43,
+    "z": 1.52
    },
    {
     "id": "sukuna",
     "team": 1,
-    "hp": 70,
+    "hp": 100,
     "alive": true,
-    "state": "advance",
-    "x": 1.68,
-    "z": 0.2
+    "state": "cover",
+    "x": 4.26,
+    "z": -9.93
    },
    {
     "id": "zoro",
     "team": 1,
-    "hp": 70,
+    "hp": 5,
     "alive": true,
-    "state": "advance",
-    "x": -1.11,
-    "z": 5.68
+    "state": "flee",
+    "x": -8.53,
+    "z": -1.88
    }
   ]
  },
