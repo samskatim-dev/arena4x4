@@ -1,19 +1,20 @@
 {
  "ok": false,
  "passed": 22,
- "total": 24,
- "loadMs": 1957,
- "fpsAvg": 20,
+ "total": 25,
+ "loadMs": 2613,
+ "fpsAvg": 20.7,
  "scores": [
-  1,
+  0,
   0
  ],
  "render": {
   "calls": 116,
-  "triangles": 134679
+  "triangles": 134659
  },
  "failedChecks": [
-  "assign-opponent-sukuna: active=5 lineup=[[\"gojo\",\"luffy\",\"naruto\"],[\"itachi\",\"zoro\",\"sukuna\"]]",
-  "test-crashed: TimeoutError: Waiting failed: 8000ms exceeded\n    at new WaitTask (file:///tmp/pt/node_modules/puppeteer-core/lib/esm/puppeteer/common/WaitTask.js:45:34)\n    at IsolatedWorld.waitForFunction (file:///tmp/pt/node_modules/puppeteer-core/lib/esm/puppeteer/api/Realm.js:22:26)\n    at CdpFrame.waitForFunction (file:///tmp/pt/node_modules/puppeteer-core/lib/esm/puppeteer/api/Frame.js:568:43)\n    at CdpFrame.<anonymous> (file:///tmp/pt/node_modules/puppeteer-core/lib/esm/puppeteer/util/decorators.js:101:27)\n    at CdpPage.waitForFunction (file:///tmp/pt/node_modules/puppeteer-core/lib/esm/puppeteer/api/Page.js:1430:37)\n    at file:///tmp/pt/test.mjs:223:14"
+  "fire-button-shoots: shots +1",
+  "player-respawns: timeout {\"player\":{\"id\":\"gojo\",\"x\":-4.249999999999999,\"y\":0,\"z\":9.75308625,\"hp\":0,\"alive\":false,\"yaw\":2.465592653589794,\"fireCd\":-7.356699999999966,\"respawnT\":0.3833000000000048,\"invuln\":0},\"state\":\"arena\",\"scores\":[0,1],\"time\":11.999800000000008,\"ended\":false}",
+  "test-crashed: TimeoutError: Waiting failed: 8000ms exceeded\n    at new WaitTask (file:///tmp/pt/node_modules/puppeteer-core/lib/esm/puppeteer/common/WaitTask.js:45:34)\n    at IsolatedWorld.waitForFunction (file:///tmp/pt/node_modules/puppeteer-core/lib/esm/puppeteer/api/Realm.js:22:26)\n    at CdpFrame.waitForFunction (file:///tmp/pt/node_modules/puppeteer-core/lib/esm/puppeteer/api/Frame.js:568:43)\n    at CdpFrame.<anonymous> (file:///tmp/pt/node_modules/puppeteer-core/lib/esm/puppeteer/util/decorators.js:101:27)\n    at CdpPage.waitForFunction (file:///tmp/pt/node_modules/puppeteer-core/lib/esm/puppeteer/api/Page.js:1430:37)\n    at file:///tmp/pt/test.mjs:224:16"
  ]
 }
