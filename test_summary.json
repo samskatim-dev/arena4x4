@@ -1,20 +1,18 @@
 {
  "ok": false,
- "passed": 22,
- "total": 25,
- "loadMs": 2613,
- "fpsAvg": 20.7,
+ "passed": 31,
+ "total": 32,
+ "loadMs": 2564,
+ "fpsAvg": 4.5,
  "scores": [
   0,
-  0
+  2
  ],
  "render": {
-  "calls": 116,
-  "triangles": 134659
+  "calls": 111,
+  "triangles": 119605
  },
  "failedChecks": [
-  "fire-button-shoots: shots +1",
-  "player-respawns: timeout {\"player\":{\"id\":\"gojo\",\"x\":-4.249999999999999,\"y\":0,\"z\":9.75308625,\"hp\":0,\"alive\":false,\"yaw\":2.465592653589794,\"fireCd\":-7.356699999999966,\"respawnT\":0.3833000000000048,\"invuln\":0},\"state\":\"arena\",\"scores\":[0,1],\"time\":11.999800000000008,\"ended\":false}",
-  "test-crashed: TimeoutError: Waiting failed: 8000ms exceeded\n    at new WaitTask (file:///tmp/pt/node_modules/puppeteer-core/lib/esm/puppeteer/common/WaitTask.js:45:34)\n    at IsolatedWorld.waitForFunction (file:///tmp/pt/node_modules/puppeteer-core/lib/esm/puppeteer/api/Realm.js:22:26)\n    at CdpFrame.waitForFunction (file:///tmp/pt/node_modules/puppeteer-core/lib/esm/puppeteer/api/Frame.js:568:43)\n    at CdpFrame.<anonymous> (file:///tmp/pt/node_modules/puppeteer-core/lib/esm/puppeteer/util/decorators.js:101:27)\n    at CdpPage.waitForFunction (file:///tmp/pt/node_modules/puppeteer-core/lib/esm/puppeteer/api/Page.js:1430:37)\n    at file:///tmp/pt/test.mjs:224:16"
+  "fps-measured: avg=4.5 fps (swiftshader software)"
  ]
 }
