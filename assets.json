@@ -1,0 +1,21 @@
+{
+  "note": "روابط تنزيل الشخصيات الـ١٢ (أنمي) + مكتبات three.js — تستعملها tools/fetch_assets.mjs داخل GitHub Actions",
+  "lib": [
+    { "file": "lib/three.min.js", "url": "https://raw.githubusercontent.com/samskatim-dev/chars/main/chars2/lib/three.min.js" },
+    { "file": "lib/GLTFLoader.js", "url": "https://raw.githubusercontent.com/samskatim-dev/chars/main/chars2/lib/GLTFLoader.js" }
+  ],
+  "models": [
+    { "id": "naruto",  "file": "models/naruto.glb",  "url": "https://raw.githubusercontent.com/ricky40043/web-party-games/main/frontend/public/character-models/naruto.glb",  "source": "ricky40043/web-party-games (frontend/public/character-models) — fan model" },
+    { "id": "itachi",  "file": "models/itachi.glb",  "url": "https://raw.githubusercontent.com/fchapoulliep/narutodex3d/main/public/models/Itachi%20Uchiha/Itachi%20Uchiha.glb", "source": "fchapoulliep/narutodex3d (Itachi Uchiha)" },
+    { "id": "luffy",   "file": "models/luffy.glb",   "url": "https://raw.githubusercontent.com/ricky40043/web-party-games/main/frontend/public/character-models/luffy.glb",   "source": "ricky40043/web-party-games" },
+    { "id": "zoro",    "file": "models/zoro.glb",    "url": "https://raw.githubusercontent.com/ricky40043/web-party-games/main/frontend/public/character-models/zoro.glb",    "source": "ricky40043/web-party-games" },
+    { "id": "gojo",    "file": "models/gojo.glb",    "url": "https://raw.githubusercontent.com/ahmedrty90231-ops/dwada/main/satoru_gojo_shinjuku_battle_style_with_rigs.glb", "source": "ahmedrty90231-ops/dwada (Satoru Gojo Shinjuku battle style, rigged)" },
+    { "id": "sukuna",  "file": "models/sukuna.glb",  "url": "https://raw.githubusercontent.com/ahmedrty90231-ops/dwada/main/sukuna.glb", "source": "ahmedrty90231-ops/dwada (Sukuna)" },
+    { "id": "goku",    "file": "models/goku.glb",    "url": "https://raw.githubusercontent.com/ricky40043/web-party-games/main/frontend/public/character-models/goku.glb",    "source": "ricky40043/web-party-games" },
+    { "id": "vegeta",  "file": "models/vegeta.glb",  "url": "https://raw.githubusercontent.com/fchapoulliep/dragondex3d/main/public/models/Vegeta%20(Base%20Form)/Vegeta%20(Base%20Form).glb", "source": "fchapoulliep/dragondex3d (Vegeta Base Form)" },
+    { "id": "tanjiro", "file": "models/tanjiro.glb", "url": "https://raw.githubusercontent.com/ricky40043/web-party-games/main/frontend/public/character-models/tanjiro.glb", "source": "ricky40043/web-party-games" },
+    { "id": "sanji",   "file": "models/sanji.glb",   "url": "https://raw.githubusercontent.com/ricky40043/web-party-games/main/frontend/public/character-models/sanji.glb",   "source": "ricky40043/web-party-games" },
+    { "id": "anya",    "file": "models/anya.glb",    "url": "https://raw.githubusercontent.com/ricky40043/web-party-games/main/frontend/public/character-models/anya.glb",    "source": "ricky40043/web-party-games" },
+    { "id": "rimuru",  "file": "models/rimuru.glb",  "url": "https://raw.githubusercontent.com/ricky40043/web-party-games/main/frontend/public/character-models/rimuru.glb",  "source": "ricky40043/web-party-games" }
+  ]
+}
