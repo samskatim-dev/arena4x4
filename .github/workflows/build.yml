@@ -29,7 +29,7 @@ jobs:
         with:
           node-version: '20'
       - name: Apply source patches (idempotent)
-        run: node tools/patch1.mjs && node tools/patch2.mjs
+        run: node tools/patch1.mjs && node tools/patch2.mjs && node tools/patch3.mjs
       - name: Fetch anime GLB models + three.js libs
         run: node tools/fetch_assets.mjs
       - name: Probe models (animations, tris, sizes)
