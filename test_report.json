@@ -1,0 +1,482 @@
+{
+ "when": "2026-12-28T03:39:00.813Z",
+ "url": "http://127.0.0.1:8123/",
+ "viewport": "844x390 @2x landscape (mobile touch)",
+ "checks": [
+  {
+   "name": "loaded",
+   "ok": true,
+   "detail": "loadMs=1957 wallMs=2444"
+  },
+  {
+   "name": "roster-12",
+   "ok": true,
+   "detail": "count=12"
+  },
+  {
+   "name": "roster-all-loaded",
+   "ok": true,
+   "detail": "all ok"
+  },
+  {
+   "name": "roster-thumbs",
+   "ok": true,
+   "detail": "all thumbs"
+  },
+  {
+   "name": "roster-required-8",
+   "ok": true,
+   "detail": "all present"
+  },
+  {
+   "name": "lobby-cards-dom",
+   "ok": true,
+   "detail": "cards=12 dataURLimgs=12"
+  },
+  {
+   "name": "assign-slot0-gojo",
+   "ok": true,
+   "detail": "[[\"gojo\",\"luffy\",\"naruto\"],[\"itachi\",\"zoro\",\"sukuna\"]] hero=غوجو"
+  },
+  {
+   "name": "assign-opponent-sukuna",
+   "ok": false,
+   "detail": "active=5 lineup=[[\"gojo\",\"luffy\",\"naruto\"],[\"itachi\",\"zoro\",\"sukuna\"]]"
+  },
+  {
+   "name": "teams-3v3-distinct",
+   "ok": true,
+   "detail": "[[\"gojo\",\"luffy\",\"naruto\"],[\"itachi\",\"zoro\",\"sukuna\"]]"
+  },
+  {
+   "name": "waiting-dom-6rows",
+   "ok": true,
+   "detail": "rows=6"
+  },
+  {
+   "name": "waiting-full-6of6",
+   "ok": true,
+   "detail": "اكتمل الفريقان ٦/٦ — جاري بدء المعركة…"
+  },
+  {
+   "name": "arena-spawn-3v3",
+   "ok": true,
+   "detail": "[\"gojo@0\",\"luffy@0\",\"naruto@0\",\"itachi@1\",\"zoro@1\",\"sukuna@1\"]"
+  },
+  {
+   "name": "arena-player-char",
+   "ok": true,
+   "detail": "gojo"
+  },
+  {
+   "name": "joystick-moves-player",
+   "ok": true,
+   "detail": "moved=2.19"
+  },
+  {
+   "name": "keyboard-moves-player",
+   "ok": true,
+   "detail": "moved=1.10"
+  },
+  {
+   "name": "jump-works",
+   "ok": true,
+   "detail": "maxY=1.16"
+  },
+  {
+   "name": "mouse-drag-aims",
+   "ok": true,
+   "detail": "yaw 3.14 → 2.47"
+  },
+  {
+   "name": "fire-button-shoots",
+   "ok": true,
+   "detail": "shots +3"
+  },
+  {
+   "name": "bots-move",
+   "ok": true,
+   "detail": "movedBots=5/6"
+  },
+  {
+   "name": "combat-happens",
+   "ok": true,
+   "detail": "shots=57 hits=23 score=[1,0]"
+  },
+  {
+   "name": "bots-shoot-or-hit",
+   "ok": true,
+   "detail": "shots=57"
+  },
+  {
+   "name": "fps-measured",
+   "ok": true,
+   "detail": "avg=20.0 fps (swiftshader)"
+  },
+  {
+   "name": "player-dies",
+   "ok": true,
+   "detail": "alive=false"
+  },
+  {
+   "name": "test-crashed",
+   "ok": false,
+   "detail": "TimeoutError: Waiting failed: 8000ms exceeded\n    at new WaitTask (file:///tmp/pt/node_modules/puppeteer-core/lib/esm/puppeteer/common/WaitTask.js:45:34)\n    at IsolatedWorld.waitForFunction (file:///tmp/pt/node_modules/puppeteer-core/lib/esm/puppeteer/api/Realm.js:22:26)\n    at CdpFrame.waitForFunction (file:///tmp/pt/node_modules/puppeteer-core/lib/esm/puppeteer/api/Frame.js:568:43)\n    at CdpFrame.<anonymous> (file:///tmp/pt/node_modules/puppeteer-core/lib/esm/puppeteer/util/decorators.js:101:27)\n    at CdpPage.waitForFunction (file:///tmp/pt/node_modules/puppeteer-core/lib/esm/puppeteer/api/Page.js:1430:37)\n    at file:///tmp/pt/test.mjs:223:14"
+  }
+ ],
+ "shots": [
+  {
+   "name": "01_lobby",
+   "file": "shots/01_lobby.jpg",
+   "size": 145598
+  },
+  {
+   "name": "02_lobby_gojo",
+   "file": "shots/02_lobby_gojo.jpg",
+   "size": 137502
+  },
+  {
+   "name": "03_lobby_lineups",
+   "file": "shots/03_lobby_lineups.jpg",
+   "size": 137864
+  },
+  {
+   "name": "04_waiting_progress",
+   "file": "shots/04_waiting_progress.jpg",
+   "size": 66397
+  },
+  {
+   "name": "05_waiting_full",
+   "file": "shots/05_waiting_full.jpg",
+   "size": 64776
+  },
+  {
+   "name": "06_arena_countdown",
+   "file": "shots/06_arena_countdown.jpg",
+   "size": 64686
+  },
+  {
+   "name": "07_arena_start",
+   "file": "shots/07_arena_start.jpg",
+   "size": 127962
+  },
+  {
+   "name": "08_arena_play",
+   "file": "shots/08_arena_play.jpg",
+   "size": 74978
+  },
+  {
+   "name": "09_arena_fight",
+   "file": "shots/09_arena_fight.jpg",
+   "size": 127147
+  },
+  {
+   "name": "10_respawn",
+   "file": "shots/10_respawn.jpg",
+   "size": 108859
+  }
+ ],
+ "consoleErrors": [
+  "Failed to load resource: the server responded with a status of 404 (File not found)",
+  "Failed to load resource: the server responded with a status of 404 (File not found)"
+ ],
+ "pageErrors": [],
+ "requestFailed": [],
+ "browser": "Chrome/159.0.8154.58",
+ "loadMs": 1957,
+ "loadWallMs": 2444,
+ "roster": [
+  {
+   "id": "naruto",
+   "ar": "ناروتو",
+   "ok": true,
+   "thumb": true,
+   "err": null
+  },
+  {
+   "id": "itachi",
+   "ar": "إيتاتشي",
+   "ok": true,
+   "thumb": true,
+   "err": null
+  },
+  {
+   "id": "luffy",
+   "ar": "لوفي",
+   "ok": true,
+   "thumb": true,
+   "err": null
+  },
+  {
+   "id": "zoro",
+   "ar": "زورو",
+   "ok": true,
+   "thumb": true,
+   "err": null
+  },
+  {
+   "id": "gojo",
+   "ar": "غوجو",
+   "ok": true,
+   "thumb": true,
+   "err": null
+  },
+  {
+   "id": "sukuna",
+   "ar": "سوكونا",
+   "ok": true,
+   "thumb": true,
+   "err": null
+  },
+  {
+   "id": "goku",
+   "ar": "غوكو",
+   "ok": true,
+   "thumb": true,
+   "err": null
+  },
+  {
+   "id": "vegeta",
+   "ar": "فيجيتا",
+   "ok": true,
+   "thumb": true,
+   "err": null
+  },
+  {
+   "id": "tanjiro",
+   "ar": "تانجيرو",
+   "ok": true,
+   "thumb": true,
+   "err": null
+  },
+  {
+   "id": "sanji",
+   "ar": "سانجي",
+   "ok": true,
+   "thumb": true,
+   "err": null
+  },
+  {
+   "id": "anya",
+   "ar": "أنيا",
+   "ok": true,
+   "thumb": true,
+   "err": null
+  },
+  {
+   "id": "rimuru",
+   "ar": "ريمورو",
+   "ok": true,
+   "thumb": true,
+   "err": null
+  }
+ ],
+ "lineupAfterAssign1": [
+  [
+   "gojo",
+   "luffy",
+   "naruto"
+  ],
+  [
+   "itachi",
+   "zoro",
+   "sukuna"
+  ]
+ ],
+ "countdownMs": 8643,
+ "arenaStart": {
+  "state": "arena",
+  "scores": [
+   0,
+   0
+  ],
+  "time": 0.39999999999999997,
+  "countdown": -0.016699999999993595,
+  "shots": 0,
+  "hits": 0,
+  "kills": 0,
+  "ended": false,
+  "winner": -1,
+  "player": {
+   "id": "gojo",
+   "x": -4.8,
+   "y": 0,
+   "z": 12.6,
+   "hp": 100,
+   "alive": true,
+   "yaw": 3.141592653589793,
+   "fireCd": -0.02963690620348619
+  },
+  "fighters": [
+   {
+    "id": "gojo",
+    "team": 0,
+    "isPlayer": true,
+    "x": -4.8,
+    "z": 12.6,
+    "y": 0,
+    "hp": 100,
+    "alive": true,
+    "state": "advance",
+    "yaw": 3.14
+   },
+   {
+    "id": "luffy",
+    "team": 0,
+    "isPlayer": false,
+    "x": 0.71,
+    "z": 11.45,
+    "y": 0,
+    "hp": 100,
+    "alive": true,
+    "state": "advance",
+    "yaw": 2.73
+   },
+   {
+    "id": "naruto",
+    "team": 0,
+    "isPlayer": false,
+    "x": 5.76,
+    "z": 11.08,
+    "y": 0,
+    "hp": 100,
+    "alive": true,
+    "state": "advance",
+    "yaw": 2.59
+   },
+   {
+    "id": "itachi",
+    "team": 1,
+    "isPlayer": false,
+    "x": 5.28,
+    "z": -10.86,
+    "y": 0,
+    "hp": 100,
+    "alive": true,
+    "state": "advance",
+    "yaw": 0.28
+   },
+   {
+    "id": "zoro",
+    "team": 1,
+    "isPlayer": false,
+    "x": -0.27,
+    "z": -11.32,
+    "y": 0,
+    "hp": 100,
+    "alive": true,
+    "state": "advance",
+    "yaw": -0.12
+   },
+   {
+    "id": "sukuna",
+    "team": 1,
+    "isPlayer": false,
+    "x": -4.92,
+    "z": -11.03,
+    "y": 0,
+    "hp": 100,
+    "alive": true,
+    "state": "advance",
+    "yaw": -0.06
+   }
+  ],
+  "fps": {
+   "avg": 0,
+   "minMs": 50,
+   "maxMs": 50
+  },
+  "render": {
+   "calls": 108,
+   "triangles": 134449
+  },
+  "camera": {
+   "x": -4.254526360876962,
+   "y": 1.852057436762255,
+   "z": 14.32057436762255,
+   "yaw": 3.141592653589793
+  },
+  "feed": 0
+ },
+ "fight": {
+  "scores": [
+   1,
+   0
+  ],
+  "time": 12.400100000000048,
+  "shots": 57,
+  "hits": 23,
+  "kills": 0,
+  "fps": {
+   "avg": 19.999999999999996,
+   "minMs": 16.599999999998545,
+   "maxMs": 50
+  },
+  "render": {
+   "calls": 116,
+   "triangles": 134679
+  },
+  "fighters": [
+   {
+    "id": "gojo",
+    "team": 0,
+    "hp": 100,
+    "alive": true,
+    "state": "advance",
+    "x": -3.7,
+    "z": 10.41
+   },
+   {
+    "id": "luffy",
+    "team": 0,
+    "hp": 25,
+    "alive": true,
+    "state": "flee",
+    "x": 3.11,
+    "z": 9.37
+   },
+   {
+    "id": "naruto",
+    "team": 0,
+    "hp": 25,
+    "alive": true,
+    "state": "flee",
+    "x": 19.4,
+    "z": 9.84
+   },
+   {
+    "id": "itachi",
+    "team": 1,
+    "hp": 100,
+    "alive": true,
+    "state": "cover",
+    "x": 3.72,
+    "z": -8.49
+   },
+   {
+    "id": "zoro",
+    "team": 1,
+    "hp": 40,
+    "alive": true,
+    "state": "cover",
+    "x": 10.15,
+    "z": -0.13
+   },
+   {
+    "id": "sukuna",
+    "team": 1,
+    "hp": 70,
+    "alive": true,
+    "state": "fight",
+    "x": 1.63,
+    "z": -0.79
+   }
+  ]
+ },
+ "summary": {
+  "total": 24,
+  "passed": 22,
+  "failed": 2
+ },
+ "ok": false
+}
