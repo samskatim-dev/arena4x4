@@ -182,7 +182,7 @@
     wrap.traverse(function (o) {
       if (o.isMesh || o.isSkinnedMesh) {
         o.frustumCulled = false;
-        o.castShadow = true;
+        o.castShadow = false;
         o.receiveShadow = false;
         var mats = Array.isArray(o.material) ? o.material : [o.material];
         mats.forEach(function (m) {
@@ -852,6 +852,18 @@
     return { sprite: sp, update: update };
   }
 
+  var blobGeo = null, blobMat = null;
+  function makeBlob() {
+    if (!blobGeo) {
+      blobGeo = new THREE.CircleGeometry(0.52, 18);
+      blobMat = new THREE.MeshBasicMaterial({ color: 0x0a1420, transparent: true, opacity: 0.34, depthWrite: false });
+    }
+    var m = new THREE.Mesh(blobGeo, blobMat);
+    m.rotation.x = -Math.PI / 2;
+    m.renderOrder = 1;
+    return m;
+  }
+
   function spawnFighter(defId, team, slot, isPlayer) {
     var def = BY_ID[defId];
     return loadGLB(def.url).then(function (gltf) {
@@ -872,6 +884,8 @@
         ai: { t: 0, state: 'advance', strafe: Math.random() < 0.5 ? 1 : -1, avoid: rand(-0.6, 0.6), cover: null, forceCover: 0 }
       };
       arenaScene.add(f.hpBar.sprite);
+      f.blob = makeBlob();
+      arenaScene.add(f.blob);
       f.hpBar.update(f.hp, f.maxHp);
       return f;
     });
@@ -882,6 +896,7 @@
     f.holder.position.set(f.x, 0, f.z);
     f.holder.rotation.y = f.yaw;
     f.hpBar.sprite.position.set(f.x, 2.15, f.z);
+    if (f.blob) f.blob.position.set(f.x, 0.03, f.z);
   }
 
   function prepareArenaMatch(token) {
@@ -899,7 +914,7 @@
     }
     return Promise.all(jobs).then(function (list) {
       if (token !== G.waitingToken) {
-        list.forEach(function (f) { arenaScene.remove(f.holder); arenaScene.remove(f.hpBar.sprite); });
+        list.forEach(function (f) { arenaScene.remove(f.holder); arenaScene.remove(f.hpBar.sprite); if (f.blob) arenaScene.remove(f.blob); });
         return null;
       }
       fighters = list;
@@ -921,7 +936,7 @@
 
   function cleanupFighters() {
     fighters.forEach(function (f) {
-      try { arenaScene.remove(f.holder); arenaScene.remove(f.hpBar.sprite); } catch (e) {}
+      try { arenaScene.remove(f.holder); arenaScene.remove(f.hpBar.sprite); if (f.blob) arenaScene.remove(f.blob); } catch (e) {}
       f.alive = false;
     });
     fighters = [];
@@ -936,15 +951,15 @@
     var win = winner === 0;
     $('resTitle').textContent = win ? 'فزت! 🏆' : 'خسرت';
     $('resTitle').className = win ? 'win' : 'lose';
-    $('resScore').textContent = arNum(match.score[0]) + ' — ' + arNum(match.score[1]);
-    $('resMeta').textContent = 'الوقت ' + fmtTime(match.time) + ' · قتلاتك ' + arNum(match.kills) + ' · أول فريق لـ١٠';
+    $('resScore').textContent = match.score[0] + ' — ' + match.score[1];
+    $('resMeta').textContent = 'الوقت ' + fmtTime(match.time) + ' · قتلاتك ' + match.kills + ' · أول فريق لـ١٠';
     showScreen('result');
     if (win) Sfx.win(); else Sfx.lose();
   }
 
   function fmtTime(sec) {
     sec = Math.max(0, Math.floor(sec));
-    return arNum(pad2(Math.floor(sec / 60))) + ':' + arNum(pad2(sec % 60));
+    return pad2(Math.floor(sec / 60)) + ':' + pad2(sec % 60);
   }
 
   function beginArena(m) {
@@ -956,15 +971,15 @@
     input.keys = {};
     resetJoystick();
     showScreen('hud');
-    $('scoreA').textContent = '٠'; $('scoreB').textContent = '٠';
-    $('timer').textContent = '٠٠:٠٠';
+    $('scoreA').textContent = '0'; $('scoreB').textContent = '0';
+    $('timer').textContent = '00:00';
     $('feed').innerHTML = '';
-    $('hpLabel').textContent = m.player.def.ar + ' • ١٠٠';
+    $('hpLabel').textContent = m.player.def.ar + ' • 100';
     $('hpFill').style.width = '100%';
     $('hpBar').classList.remove('low');
     $('respawnMsg').style.display = 'none';
     $('countdown').style.display = 'flex';
-    $('cdNum').textContent = '٣';
+    $('cdNum').textContent = '3';
     $('cdTxt').textContent = 'استعد!';
     match._lastCd = 99;
     match._beep = 4;
@@ -1110,6 +1125,7 @@
     victim.respawnT = 3.0;
     victim.holder.visible = false;
     victim.hpBar.sprite.visible = false;
+    if (victim.blob) victim.blob.visible = false;
     var kt = attacker ? attacker.team : 1 - victim.team;
     match.score[kt]++;
     if (attacker === match.player) match.kills++;
@@ -1133,6 +1149,7 @@
     if (f.isPlayer) { input.camYaw = Math.PI; input.camYawTarget = Math.PI; $('respawnMsg').style.display = 'none'; }
     f.ai.state = 'advance'; f.ai.t = 0; f.ai.cover = null;
     f.holder.visible = true; f.hpBar.sprite.visible = true;
+    if (f.blob) { f.blob.visible = true; f.blob.position.set(f.x, 0.03, f.z); }
     f.hpBar.update(f.hp, f.maxHp);
     f.holder.position.set(f.x, 0, f.z);
     f.holder.rotation.y = f.yaw;
@@ -1195,6 +1212,7 @@
     f.holder.position.set(f.x, f.y, f.z);
     f.holder.rotation.y = f.yaw;
     f.hpBar.sprite.position.set(f.x, f.y + 2.15, f.z);
+    if (f.blob) f.blob.position.set(f.x, f.y + 0.03, f.z);
   }
 
   // ---------- movement & collision ----------
@@ -1446,7 +1464,7 @@
     if (!match || !match.player) return;
     var p = match.player;
     var hp = Math.max(0, Math.round(p.hp));
-    $('hpLabel').textContent = p.def.ar + ' • ' + arNum(hp);
+    $('hpLabel').textContent = p.def.ar + ' • ' + hp;
     $('hpFill').style.width = clamp(p.hp, 0, 100) + '%';
     $('hpBar').classList.toggle('low', p.hp < 35);
   }
@@ -1456,8 +1474,8 @@
     $('dmgFlash').style.opacity = '1';
   }
   function updateScoreHud() {
-    $('scoreA').textContent = arNum(match.score[0]);
-    $('scoreB').textContent = arNum(match.score[1]);
+    $('scoreA').textContent = String(match.score[0]);
+    $('scoreB').textContent = String(match.score[1]);
   }
   function addFeed(killer, victim) {
     var kName = killer ? killer.def.ar : '؟', vName = victim.def.ar;
@@ -1672,8 +1690,9 @@
 
   function frame(now) {
     requestAnimationFrame(frame);
-    var dt = Math.min(0.05, (now - lastT) / 1000);
+    var rawDt = (now - lastT) / 1000;
     lastT = now;
+    var dt = Math.min(0.1, rawDt);
 
     if (G.state === 'lobby') {
       lobbyT += dt;
@@ -1695,7 +1714,7 @@
             var n = Math.ceil(match.countdown);
             if (n !== match._lastCd) {
               match._lastCd = n;
-              if (n > 0) { $('cdNum').textContent = arNum(n); $('cdTxt').textContent = n === 1 ? 'استعد!' : '…'; Sfx.beep(false); }
+              if (n > 0) { $('cdNum').textContent = String(n); $('cdTxt').textContent = n === 1 ? 'استعد!' : '…'; Sfx.beep(false); }
             }
             if (match.countdown <= 0) {
               $('countdown').style.display = 'none';
@@ -1722,7 +1741,7 @@
                 f.respawnT -= dt;
                 if (f.isPlayer) {
                   var rn = Math.max(0, Math.ceil(f.respawnT));
-                  $('respawnNum').textContent = arNum(rn);
+                  $('respawnNum').textContent = String(rn);
                 }
                 if (f.respawnT <= 0) respawnFighter(f);
               }
@@ -1732,8 +1751,8 @@
             if (match._hudT > 0.2) { match._hudT = 0; $('timer').textContent = fmtTime(match.time); }
             var fp = match.fps;
             if (match.countdown <= 0) {
-              fp.frames++; fp.elapsed += dt;
-              var ms = dt * 1000;
+              fp.frames++; fp.elapsed += rawDt;
+              var ms = rawDt * 1000;
               if (ms < fp.min) fp.min = ms;
               if (ms > fp.max) fp.max = ms;
               if (fp.elapsed >= 1) { fp.avg = fp.frames / fp.elapsed; fp.frames = 0; fp.elapsed = 0; }
